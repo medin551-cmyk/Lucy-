@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Für Lucy ❤️</title>
+
+<style>
+body {
+    margin: 0;
+    padding: 0;
+    font-family: -apple-system, BlinkMacSystemFont, sans-serif;
+    text-align: center;
+    background: linear-gradient(135deg, #ff758c, #ff7eb3);
+    overflow: hidden;
+    color: white;
+}
+
+.container {
+    margin-top: 25vh;
+    padding: 20px;
+}
+
+h1 { font-size: 28px; }
+p { font-size: 20px; margin-top: 10px; }
+
+button {
+    padding: 15px 25px;
+    font-size: 18px;
+    border: none;
+    border-radius: 12px;
+    margin: 15px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+#jaBtn { background-color: #4CAF50; color: white; }
+#jaBtn:active { transform: scale(1.1); }
+
+#neinBtn {
+    background-color: #ff3b30;
+    color: white;
+    position: absolute;
+}
+
+.musikBtn {
+    background-color: white;
+    color: #ff4d6d;
+    font-weight: bold;
+}
+
+.herz {
+    position: absolute;
+    font-size: 20px;
+    animation: fallen 5s linear infinite;
+}
+
+@keyframes fallen {
+    0% { transform: translateY(-10vh); opacity: 1; }
+    100% { transform: translateY(110vh); opacity: 0; }
+}
+</style>
+</head>
+
+<body>
+
+<audio id="hintergrundMusik" loop>
+    <source src="https://cdn.pixabay.com/download/audio/2022/03/15/audio_c8b9b6e2e0.mp3?filename=romantic-love-11254.mp3" type="audio/mpeg">
+</audio>
+
+<div class="container">
+    <h1>Lucy 💕</h1>
+    <p>Willst du mit mir ausgehen?</p>
+    <p>Bitte… ich liebe dich ❤️ – Medin</p>
+
+    <button class="musikBtn" onclick="musikStarten()">🎵 Musik starten</button><br>
+
+    <button id="jaBtn" onclick="jaGeklickt()">Ja 💖</button>
+    <button id="neinBtn" ontouchstart="knopfBewegen()" onmouseover="knopfBewegen()">Nein 😜</button>
+</div>
+
+<script>
+function musikStarten() {
+    document.getElementById("hintergrundMusik").play();
+}
+
+function jaGeklickt() {
+    document.body.innerHTML = `
+    <div style="margin-top:30vh; text-align:center; color:white;">
+        <h1>Jaaaa Lucy!!! 💕🥰</h1>
+        <p>Du hast Medin gerade zum glücklichsten Menschen der Welt gemacht ❤️</p>
+        <p>Ich verspreche dir wundervolle Dates 💖</p>
+    </div>
+    `;
+}
+
+function knopfBewegen() {
+    const button = document.getElementById("neinBtn");
+    const x = Math.random() * (window.innerWidth - 100);
+    const y = Math.random() * (window.innerHeight - 50);
+    button.style.left = x + "px";
+    button.style.top = y + "px";
+}
+
+function herzErstellen() {
+    const herz = document.createElement("div");
+    herz.classList.add("herz");
+    herz.innerHTML = "❤️";
+    herz.style.left = Math.random() * 100 + "vw";
+    herz.style.animationDuration = (Math.random() * 3 + 2) + "s";
+    document.body.appendChild(herz);
+    setTimeout(() => { herz.remove(); }, 5000);
+}
+
+setInterval(herzErstellen, 500);
+</script>
+
+</body>
+</html>
